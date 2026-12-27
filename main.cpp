@@ -6,7 +6,7 @@
 double gravity = 9.81;
 double dt = 0.0;
 double vy_old = 0.0;
-double vx = 10.0;
+double vx = 1000.0;
 Vector2 BallPos = {0.0 , 0.0};
 double restitution = 0.8f;
 int main(){
@@ -25,7 +25,6 @@ int main(){
             trails.push_back({BallPos.x,BallPos.y});
         }
         vy_old += gravity * dt_fast;
-        double vy_new = -(restitution) * vy_old;
         BallPos.y += vy_old * dt_fast;
         BallPos.x += vx * dt_fast;
         if ((BallPos.x - trails.back().first) * (BallPos.x - trails.back().first)  + ( BallPos.y - trails.back().second) * ( BallPos.y - trails.back().second) > 5){
@@ -45,9 +44,20 @@ int main(){
         
         DrawCircle(int(BallPos.x), int(BallPos.y), radius, RED);
         if (BallPos.y + radius >= 400){
+            double vy_new = -(restitution) * vy_old;
             BallPos.y = 400 - radius;
-            vy_old = -(vy_old);
             vy_old = vy_new;
+        }
+
+        if (BallPos.x + radius >= 800){
+            BallPos.x = 800 - radius;
+            vx = -vx;
+
+        }
+
+        if (BallPos.x - radius <=  0){
+            BallPos.x = radius;
+            vx = -vx;
         }
         
         EndDrawing();
