@@ -2,7 +2,7 @@
 A physics repository that will host a variety of real-time physics simulations that each act and are developed as independent projects. Programmed in C++ for performance and efficiency
 
 ## Overview
-I started this project as a result of getting really interested in HPC (High-Performance Computing) from my previous [space-sim](https://github.com/Coverst-ux/space-sim) project. And I thought what better way to continue on this path than go from the ground up due to me previously starting at an awkward complex stage. Since space-sim introduced some CS topics I hadn't learnt yet or covered in my self-study and didn't know how to replicate per se. Specifically the Barnes-Hut octree.
+I started this project as a result of getting really interested in HPC (High-Performance Computing) from my previous [space-sim](https://github.com/Coverst-ux/space-sim) project. And I thought what better way to continue on the path of HPC and simulations than go from the ground up due to me previously starting at an awkward complex stage. Since space-sim introduced some CS topics I hadn't learnt yet or covered in my self-study and didn't know how to replicate per se. Specifically the Barnes-Hut octree.
 
 What I'll be simulating:
 - Bouncing Ball Simulation
