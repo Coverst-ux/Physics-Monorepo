@@ -10,7 +10,7 @@ void handle_ball_collisions(int& collisioncount, int radius, float& FlashTimer){
             vy_old = vy_new;
             collisioncount++;
             FlashTimer = 0.15f;
-            spawn_particles(BallPos, 8);
+            spawn_particles(BallPos, 8, 0.3f, 150);
         }
         
         if (BallPos.y - radius <= 0){
@@ -19,7 +19,7 @@ void handle_ball_collisions(int& collisioncount, int radius, float& FlashTimer){
             vy_old = vy_new;
             collisioncount++;
             FlashTimer = 0.15f; 
-            spawn_particles(BallPos, 8);
+            spawn_particles(BallPos, 8, 0.3f, 150);
         }
 
         if (BallPos.x + radius >= 800){
@@ -27,7 +27,7 @@ void handle_ball_collisions(int& collisioncount, int radius, float& FlashTimer){
             BallPos.x = 800 - radius;
             collisioncount++;
             FlashTimer = 0.15f;
-            spawn_particles(BallPos, 8);
+            spawn_particles(BallPos, 8, 0.3f, 150);
 
         }
 
@@ -36,6 +36,6 @@ void handle_ball_collisions(int& collisioncount, int radius, float& FlashTimer){
             BallPos.x = radius;
             collisioncount++;
             FlashTimer = 0.15f;
-            spawn_particles(BallPos, 8);
+            spawn_particles(BallPos, 8, 0.3f, 150);
 }
 }

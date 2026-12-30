@@ -8,6 +8,6 @@ struct Particles {
     float lifespan;
 };
 
-void spawn_particles(Vector2 position, int count);
+void spawn_particles(Vector2 position, int count, float lifespan, float max_speed);
 void update_particles(float dt);
 void draw_particles();

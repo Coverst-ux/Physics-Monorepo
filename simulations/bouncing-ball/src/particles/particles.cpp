@@ -6,13 +6,13 @@
 std::vector<Particles> particles;
 std::random_device rd;
 std::mt19937 gen(rd());
-std::uniform_real_distribution<float> particlevxdist(-150.0f, 150.0f);
-std::uniform_real_distribution<float> particlevydist(-150.0f, 150.0f);
 
 
-void spawn_particles(Vector2 position, int count){
+void spawn_particles(Vector2 position, int count, float lifespan, float max_speed){
+    std::uniform_real_distribution<float> particlevxdist(-max_speed,max_speed);
+    std::uniform_real_distribution<float> particlevydist(-max_speed, max_speed);
     for (int i = 0; i < count; i++){
-            Particles p = {particlevxdist(gen), particlevydist(gen), position, 0.3f};
+            Particles p = {particlevxdist(gen), particlevydist(gen), position, lifespan};
             particles.push_back(p);
         }
 }
