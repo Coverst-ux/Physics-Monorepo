@@ -10,8 +10,8 @@ std::uniform_real_distribution<float> particlevxdist(-150.0f, 150.0f);
 std::uniform_real_distribution<float> particlevydist(-150.0f, 150.0f);
 
 
-void spawn_particles(Vector2 position){
-    for (int i = 0; i < 8; i++){
+void spawn_particles(Vector2 position, int count){
+    for (int i = 0; i < count; i++){
             Particles p = {particlevxdist(gen), particlevydist(gen), position, 0.3f};
             particles.push_back(p);
         }
