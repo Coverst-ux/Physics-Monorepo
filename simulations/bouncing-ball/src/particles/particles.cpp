@@ -1,6 +1,5 @@
 #include "raylib.h"
 #include "particles.hpp"
-#include "ball/ball.hpp"
 #include <random>
 #include <algorithm>
 
@@ -11,9 +10,9 @@ std::uniform_real_distribution<float> particlevxdist(-150.0f, 150.0f);
 std::uniform_real_distribution<float> particlevydist(-150.0f, 150.0f);
 
 
-void spawn_particles(){
+void spawn_particles(Vector2 position){
     for (int i = 0; i < 8; i++){
-            Particles p = {particlevxdist(gen), particlevydist(gen), {BallPos.x, BallPos.y}, 0.3f};
+            Particles p = {particlevxdist(gen), particlevydist(gen), position, 0.3f};
             particles.push_back(p);
         }
 }
