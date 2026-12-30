@@ -1,0 +1,41 @@
+#include "collisions.hpp"
+#include "ball/ball.hpp"
+#include "particles/particles.hpp"
+
+void handle_ball_collisions(int& collisioncount, int radius, float& FlashTimer){
+
+    if (BallPos.y + radius >= 400){
+            double vy_new = -(restitution) * vy_old;
+            BallPos.y = 400 - radius;
+            vy_old = vy_new;
+            collisioncount++;
+            FlashTimer = 0.15f;
+            spawn_particles();
+        }
+        
+        if (BallPos.y - radius <= 0){
+            double vy_new = -(restitution) * vy_old;
+            BallPos.y = radius;
+            vy_old = vy_new;
+            collisioncount++;
+            FlashTimer = 0.15f; 
+            spawn_particles();
+        }
+
+        if (BallPos.x + radius >= 800){
+            vx = -(restitution) * vx;
+            BallPos.x = 800 - radius;
+            collisioncount++;
+            FlashTimer = 0.15f;
+            spawn_particles();
+
+        }
+
+        if (BallPos.x - radius <=  0){
+            vx = -(restitution) * vx;
+            BallPos.x = radius;
+            collisioncount++;
+            FlashTimer = 0.15f;
+            spawn_particles();
+}
+}
