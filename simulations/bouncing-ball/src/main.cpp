@@ -22,20 +22,28 @@ int main(){
 
     
 
+    float accumulator = 0.0f;
+    const float fixed_dt = 1.0f / 60.0f;
     
     while (!WindowShouldClose()){
         
         // Constants/Initilization
         float dt =  GetFrameTime();
-        float dt_fast = 2.0f * dt;
-        FlashTimer = std::max(0.0f, FlashTimer - dt);
+        dt = std::min(dt, 0.25f);
+        accumulator += dt;
+        float dt_fast = 2.0f * fixed_dt;
+        
+        
+        while (accumulator >= fixed_dt){
+            
+            FlashTimer = std::max(0.0f, FlashTimer - dt_fast);
+            update_ball(dt_fast);
+            handle_ball_collisions(collisioncount, radius, FlashTimer);
+            update_particles(dt_fast);
+            update_trail(trails);
 
-
-
-        update_ball(dt_fast);
-        handle_ball_collisions(collisioncount, radius, FlashTimer);
-        update_particles(dt);
-        update_trail(trails);
+            accumulator -= fixed_dt;
+        }
         
         // Rendering
         BeginDrawing();
