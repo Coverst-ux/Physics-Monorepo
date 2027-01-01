@@ -1,18 +1,17 @@
 #include "trail.hpp"
 #include "raylib.h"
-#include "ball/ball.hpp"
 
 
-void update_trail(std::vector <std::pair<float, float>>& trails){
+void update_trail(std::vector <std::pair<float, float>>& trails, Vector2 position){
     
     // guard: trail cant be empty
 if (trails.empty()) {
-    trails.push_back({BallPos.x, BallPos.y});
+    trails.push_back({position.x, position.y});
     return;
 }
 
-    if ((BallPos.x - trails.back().first) * (BallPos.x - trails.back().first)  + ( BallPos.y - trails.back().second) * ( BallPos.y - trails.back().second) > 5){
-        trails.push_back({BallPos.x,BallPos.y});
+    if ((position.x - trails.back().first) * (position.x - trails.back().first)  + ( position.y - trails.back().second) * ( position.y - trails.back().second) > 5){
+        trails.push_back({position.x,position.y});
     }
     
     if (trails.size() > 50){
