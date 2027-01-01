@@ -2,27 +2,15 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build C++",
+      "label": "Build Simulation",
       "type": "process",
-      "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+      "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
       "args": [
-        "-std=c++20",
-        "-Wall",
-        "-Wextra",
-        "${workspaceFolder}\\simulations\\bouncing-ball\\src\\main.cpp",
-        "${workspaceFolder}\\simulations\\bouncing-ball\\src\\ball\\ball.cpp",
-        "${workspaceFolder}\\simulations\\bouncing-ball\\src\\physics\\collisions.cpp",
-        "${workspaceFolder}\\simulations\\bouncing-ball\\src\\particles\\particles.cpp",
-        "${workspaceFolder}\\simulations\\bouncing-ball\\src\\trail\\trail.cpp",
-        "-o",
-        "${workspaceFolder}\\simulations\\bouncing-ball\\src\\main.exe",
-        "-I${workspaceFolder}\\simulations\\bouncing-ball\\src",
-        "-IC:/msys64/ucrt64/include",
-        "-LC:/msys64/ucrt64/lib",
-        "-lraylib",
-        "-lopengl32",
-        "-lgdi32",
-        "-lwinmm"
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\build-simulation.ps1"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -30,15 +18,21 @@
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "Build and Run C++",
+      "label": "Build and Run Simulation",
       "type": "process",
-      "command": "${workspaceFolder}\\simulations\\bouncing-ball\\src\\main.exe",
-      "dependsOn": "Build C++",
-      "dependsOrder": "sequence",
+      "command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\build-simulation.ps1",
+        "-RunAfterBuild"
+      ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": [],
+      "problemMatcher": ["$gcc"],
       "group": {
         "kind": "build",
         "isDefault": true
